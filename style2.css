@@ -1321,3 +1321,246 @@ body.page-cardapio .main-header {
         transition-duration: 0.01ms !important;
     }
 }
+/* =========================================
+   PRELOADER MINIMALISTA - TEMPLO TORII & HAJIME
+   ========================================= */
+   .hajime-preloader {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #283022 0%, #161b12 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    overflow: hidden;
+    transition: transform 0.9s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.6s ease;
+}
+
+.hajime-preloader.loaded {
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+/* Ondas japonesas sutis ao fundo */
+.seigaiha-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    background-image: 
+        radial-gradient(circle at 100% 150%, #F5F3EE 24%, transparent 25%, transparent 28%, #F5F3EE 29%, #F5F3EE 36%, transparent 36%, transparent 40%, transparent 40%, transparent),
+        radial-gradient(circle at 0 150%, #F5F3EE 24%, transparent 25%, transparent 28%, #F5F3EE 29%, #F5F3EE 36%, transparent 36%, transparent 40%, transparent 40%, transparent),
+        radial-gradient(circle at 50% 100%, #F5F3EE 10%, transparent 11%, transparent 23%, #F5F3EE 24%, #F5F3EE 30%, transparent 31%, transparent 43%, #F5F3EE 44%, #F5F3EE 50%, transparent 51%, transparent 63%, #F5F3EE 64%, #F5F3EE 71%, transparent 71%, transparent);
+    background-size: 60px 30px;
+}
+
+.preloader-stage {
+    position: relative;
+    z-index: 2;
+    width: 92%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hajime-temple-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Sol Nascente */
+.temple-sun {
+    fill: rgba(232, 84, 56, 0.1);
+    stroke: rgba(232, 84, 56, 0.25);
+    stroke-width: 1;
+    transform-origin: 300px 205px;
+    transform: scale(0.4);
+    opacity: 0;
+    animation: sunExpand 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.1s;
+}
+
+/* Chão e Bases do Templo */
+.temple-ground {
+    stroke: rgba(245, 243, 238, 0.25);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-dasharray: 380;
+    stroke-dashoffset: 380;
+    animation: drawLine 0.7s ease forwards 0.1s;
+}
+
+.torii-base {
+    fill: rgba(245, 243, 238, 0.35);
+    opacity: 0;
+    animation: fadeInSimple 0.4s ease forwards 0.25s;
+}
+
+/* Colunas do Torii subindo */
+.torii-pillar {
+    stroke: rgba(245, 243, 238, 0.35);
+    stroke-width: 10;
+    stroke-linecap: butt;
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    animation: drawLine 0.75s cubic-bezier(0.25, 1, 0.5, 1) forwards 0.3s;
+}
+
+/* Vigas Superiores do Templo */
+.torii-beam-sub {
+    stroke: rgba(245, 243, 238, 0.3);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 360;
+    stroke-dashoffset: 360;
+    animation: drawLine 0.7s ease forwards 0.65s;
+}
+
+.torii-center-post {
+    stroke: rgba(245, 243, 238, 0.3);
+    stroke-width: 6;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: drawLine 0.4s ease forwards 0.85s;
+}
+
+.torii-beam-top {
+    fill: none;
+    stroke: #E85438;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-dasharray: 430;
+    stroke-dashoffset: 430;
+    animation: drawLine 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards 0.75s;
+}
+
+.torii-beam-top-accent {
+    fill: none;
+    stroke: rgba(245, 243, 238, 0.35);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: drawLine 0.75s ease forwards 0.85s;
+}
+
+/* Telhado da Logo Hajime no Centro */
+.roof-stroke {
+    stroke: #E85438;
+    stroke-width: 7.5;
+    stroke-linecap: round;
+    stroke-dasharray: 140;
+    stroke-dashoffset: 140;
+}
+
+.roof-left {
+    animation: drawLine 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards 1.15s;
+}
+
+.roof-right {
+    animation: drawLine 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards 1.3s;
+}
+
+/* Tipografia Shippori Mincho + Lato */
+.svg-katakana {
+    fill: #F5F3EE;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: revealUp 0.55s ease forwards 1.5s;
+}
+
+.svg-brand {
+    fill: #F5F3EE;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 76px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.65s;
+}
+
+.svg-sub {
+    fill: #E85438;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    opacity: 0;
+    animation: revealUp 0.55s ease forwards 1.95s;
+}
+
+.loading-phrase {
+    margin-top: 8px;
+    color: rgba(245, 243, 238, 0.55);
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: revealUp 0.6s ease forwards 2.15s;
+}
+
+/* Pétalas de Cerejeira */
+.sakura-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sakura-petal {
+    position: absolute;
+    top: -20px;
+    background: linear-gradient(135deg, #ffb7c5 0%, #e85438 100%);
+    border-radius: 15px 0 15px 0;
+    opacity: 0.65;
+    animation: fallSakura linear infinite;
+}
+
+/* Keyframes */
+@keyframes sunExpand {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fadeInSimple {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes revealUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fallSakura {
+    0% {
+        transform: translateY(-10vh) rotate(0deg) translateX(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(110vh) rotate(540deg) translateX(50px);
+        opacity: 0;
+    }
+}
+

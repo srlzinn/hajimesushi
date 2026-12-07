@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hajime Sushi Bar | Uma experiência que vai além do sushi</title>
-    
+    <link href="https://googleapis.com" rel="stylesheet">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -101,29 +102,32 @@
             </div>
         </section>
 
-        <!-- NOSSA EXPERIÊNCIA -->
-        <section id="experiencia" class="experience-section">
-            <div class="experience-image">
-                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1000&auto=format&fit=crop" alt="Pessoa apreciando sushi">
-            </div>
-            <div class="experience-content">
-                <div class="torii-silhouette"></div>
-                <div class="experience-text-wrapper">
-                    <h2 class="section-title">Mais que sushi.<br>Um momento <span class="text-coral">Hajime.</span></h2>
-                    <div class="title-divider"></div>
-                    <p class="experience-desc">No Hajime, acreditamos que cada refeição é uma celebração. Combinamos a tradição da culinária japonesa com um ambiente acolhedor, perfeito para compartilhar momentos inesquecíveis.</p>
-                    <a href="#" class="btn btn-coral mt-4"><i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp</a>
-                </div>
-            </div>
-        </section>
-    </main>
+<!-- NOSSA EXPERIÊNCIA -->
+<section id="experiencia" class="experience-section">
+    <div class="experience-image">
+        <img src="imagens/sushifoto1.jpg" alt="Prato de uramaki com camarão, cream cheese, molho tarê e niguiri de salmão no Hajime Sushi" loading="lazy">
+    </div>
+    <div class="experience-content">
+        <div class="torii-silhouette" aria-hidden="true"></div>
+        <div class="experience-text-wrapper">
+            <h2 class="section-title">Mais que sushi.<br>Um momento <span class="text-coral">Hajime.</span></h2>
+            <div class="title-divider"></div>
+            <p class="experience-desc">No Hajime, acreditamos que cada refeição é uma celebração. Combinamos a tradição da culinária japonesa com um ambiente acolhedor, perfeito para compartilhar momentos inesquecíveis.</p>
+            <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn-coral mt-4">
+                <i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+</main>
+
 
     <!-- FOOTER -->
     <footer id="contato" class="main-footer">
         <div class="container footer-content">
-            <div class="footer-brand">
-                <img src="https://i.ibb.co/3s6yH5B/logo-hajime.png" alt="Hajime Sushi Bar" class="logo-img">
-            </div>
+            <a href="index.html" class="logo">
+                <img src="imagens/hajimelogo.jpg" alt="Hajime Sushi Bar" class="logo-img">
+            </a>
             <div class="footer-divider"></div>
             <div class="footer-center">
                 <p><i class="fas fa-map-marker-alt"></i> Av. São Sebastião, 2475 - Nossa Senhora de Fátima</p>
@@ -135,6 +139,87 @@
             </div>
         </div>
     </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sakuraContainer = document.getElementById('sakura-container');
+            const preloader = document.getElementById('hajime-preloader');
+    
+            // Gera 18 pétalas de cerejeira com tamanhos e velocidades variadas
+            for (let i = 0; i < 18; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('sakura-petal');
+                
+                const size = Math.random() * 8 + 6; // entre 6px e 14px
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size * 0.7}px`;
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.animationDuration = `${Math.random() * 3 + 3.5}s`;
+                petal.style.animationDelay = `${Math.random() * 2}s`;
+                
+                sakuraContainer.appendChild(petal);
+            }
+    
+            // Tempo total da coreografia (3.4s) antes de revelar o site
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    preloader.classList.add('loaded');
+                }, 2900);
+            });
+        });
+    </script>
+    
 
 </body>
+<!-- PRELOADER MINIMALISTA - TEMPLO JAPONÊS (TORII) -->
+<div id="hajime-preloader" class="hajime-preloader">
+    <div class="seigaiha-bg"></div>
+    <div id="sakura-container" class="sakura-container"></div>
+
+    <div class="preloader-stage">
+        <svg class="hajime-temple-svg" viewBox="0 0 600 400" xmlns="http://w3.org">
+            <!-- Sol Nascente sutil atrás do templo -->
+            <circle class="temple-sun" cx="300" cy="205" r="125" />
+
+            <!-- ESTRUTURA DO TEMPLO (TORII MINIMALISTA) -->
+            <g class="torii-structure">
+                <!-- Base de pedra das colunas (Kamebara) -->
+                <rect class="torii-base" x="152" y="342" width="36" height="10" rx="2" />
+                <rect class="torii-base" x="412" y="342" width="36" height="10" rx="2" />
+
+                <!-- Colunas Verticais Principais (Hashira) -->
+                <line class="torii-pillar" x1="170" y1="342" x2="170" y2="95" />
+                <line class="torii-pillar" x1="430" y1="342" x2="430" y2="95" />
+
+                <!-- Viga Inferior (Nuki) -->
+                <line class="torii-beam-sub" x1="125" y1="138" x2="475" y2="138" />
+
+                <!-- Pilar Central Superior (Gakuzuka) -->
+                <line class="torii-center-post" x1="300" y1="95" x2="300" y2="138" />
+
+                <!-- Viga Superior Curva (Kasagi) -->
+                <path class="torii-beam-top" d="M 95,82 Q 300,108 505,82" />
+                <path class="torii-beam-top-accent" d="M 108,96 Q 300,118 492,96" />
+            </g>
+
+            <!-- LOGO HAJIME INTEGRADO AO PORTAL -->
+            <g class="hajime-logo-center">
+                <!-- Telhado Oriental Coral da Marca -->
+                <line class="roof-stroke roof-left" x1="316" y1="158" x2="210" y2="205" />
+                <line class="roof-stroke roof-right" x1="284" y1="158" x2="390" y2="205" />
+
+                <!-- Tipografia (Shippori Mincho + Lato) -->
+                <text class="svg-katakana" x="300" y="198" text-anchor="middle">ハジメ</text>
+                <text class="svg-brand" x="300" y="268" text-anchor="middle">Hajime</text>
+                <text class="svg-sub" x="358" y="298" text-anchor="middle">SUSHI BAR</text>
+            </g>
+
+            <!-- Linha de horizonte do templo -->
+            <line class="temple-ground" x1="110" y1="352" x2="490" y2="352" />
+        </svg>
+
+        <p class="loading-phrase">A arte da tradição japonesa</p>
+    </div>
+</div>
+
+</div>
 </html>
