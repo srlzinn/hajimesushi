@@ -15,51 +15,41 @@
 <body class="page-cardapio">
 
     <!-- HEADER PADRÃO DO SITE -->
-    <!-- HEADER PADRÃO DO SITE -->
-<header class="main-header">
-    <div class="container header-container">
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="imagens/hajimelogo.jpg" alt="Hajime Sushi Bar" class="logo-img">
+            </a>
 
-        <a href="index.html" class="logo">
-            <img src="imagens/hajimelogo.jpg"
-                 alt="Hajime Sushi Bar"
-                 class="logo-img">
-        </a>
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="cardapio.html" class="nav-link active">Cardápio</a>
+                <a href="index.html#experiencia" class="nav-link">Nossa experiência</a>
+                <a href="index.html#contato" class="nav-link">Contato</a>
+            </nav>
 
-        <nav class="desktop-nav">
-            <a href="index.html" class="nav-link">Início</a>
-            <a href="cardapio.html" class="nav-link active">Cardápio</a>
-            <a href="index.html#experiencia" class="nav-link">Nossa experiência</a>
-            <a href="index.html#contato" class="nav-link">Contato</a>
-        </nav>
+            <a href="index.html" class="btn btn-coral header-btn">
+                Voltar ao início
+            </a>
+        </div>
+    </header>
 
-        <a href="index.html" class="btn btn-coral header-btn">
-            Voltar ao início
-        </a>
+    <!-- CAPA DO CARDÁPIO -->
+    <section class="menu-cover">
+        <div class="cover-pattern-top"></div>
 
-    </div>
-</header>
+        <div class="container cover-content">
+            <img src="imagens/hajimelogo.jpg" alt="Logo Hajime" class="cover-logo">
+            <h1 class="cover-title">Cardápio</h1>
+            <p class="cover-notice">COBRAMOS TAXA DE 10%</p>
+        </div>
 
-    <!-- CAPA DO CARDÁPIO (Inspirada no PDF) -->
-<section class="menu-cover">
+        <div class="cover-pattern-bottom"></div>
 
-    <!-- Padrão complexo do topo (Coral) -->
-    <div class="cover-pattern-top"></div>
-
-    <div class="container cover-content">
-        <img src="imagens/hajimelogo.jpg" alt="Logo Hajime" class="cover-logo">
-        <h1 class="cover-title">Cardápio</h1>
-        <p class="cover-notice">COBRAMOS TAXA DE 10%</p>
-    </div>
-
-    <!-- Padrão complexo do rodapé (Branco/Creme) -->
-    <div class="cover-pattern-bottom"></div>
-
-    <!-- Imagem de destaque na base da capa -->
-    <div class="cover-image-wrapper">
-        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1000&auto=format&fit=crop" alt="Seleção de sushis">
-    </div>
-
-</section>
+        <div class="cover-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1000&auto=format&fit=crop" alt="Seleção de sushis">
+        </div>
+    </section>
 
     <!-- NAVEGAÇÃO DE CATEGORIAS (STICKY) -->
     <nav class="menu-nav-sticky">
@@ -79,59 +69,146 @@
         </div>
     </main>
 
-    <!-- FOOTER PADRÃO DO SITE -->
-    <footer id="contato" class="main-footer">
-        <div class="container footer-content">
-            <a href="index.html" class="logo">
-                <img src="imagens/hajimelogo.jpg" alt="Hajime Sushi Bar" class="logo-img">
-            </a>
-            <div class="footer-divider"></div>
-            <div class="footer-center">
-                <p><i class="fas fa-map-marker-alt"></i> Av. São Sebastião, 2475 - Nossa Senhora de Fátima</p>
-            </div>
-            <div class="footer-divider"></div>
-            <div class="footer-right">
-                <p><i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp</p>
-                <a href="#" class="insta-icon"><i class="fab fa-instagram"></i></a>
-            </div>
-        </div>
-    </footer>
+    <!-- FOOTER PREMIUM (MAPA + INFORMAÇÕES) -->
 
-    <!-- SCRIPT DO CARDÁPIO -->
+
+        <!-- CRÉDITOS DO DESENVOLVEDOR -->
+
+
+    <!-- SCRIPT DO CARDÁPIO (DADOS REAIS DO PDF) -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. DADOS DO CARDÁPIO
+            // 1. DADOS DO CARDÁPIO EXTRAÍDOS DO PDF
             const menuData = [
                 {
-                    category: "Sushis",
+                    category: "Hossomaki",
                     items: [
-                        { name: "Sashimi de Salmão", description: "Fatias generosas de salmão fresco, cortadas no ponto perfeito.", price: "R$ 45,00", qty: "8 fatias" },
-                        { name: "Niguiri de Atum", description: "Atum fresco sobre arroz temperado com toque de wasabi.", price: "R$ 18,00", qty: "2 unidades" },
-                        { name: "Uramaki Filadélfia", description: "Salmão, cream cheese e cebolinha envoltos em arroz e alga.", price: "R$ 32,00", qty: "8 unidades" },
-                        { name: "Hossomaki de Pepino", description: "Rolinho fino de alga com pepino fresco.", price: "R$ 22,00", qty: "6 unidades" }
+                        { name: "Salmão", description: "Salmão, arroz, nori e cream cheese.", price: "R$ 18,50", qty: "5 unid." },
+                        { name: "Camarão", description: "Camarão, arroz, nori e cream cheese.", price: "R$ 18,00", qty: "5 unid." },
+                        { name: "Camarão empanado", description: "Camarão empanado, arroz, nori e cream cheese.", price: "R$ 17,50", qty: "5 unid." },
+                        { name: "Califórnia", description: "Manga, pepino, kani, arroz, nori e cream cheese.", price: "R$ 15,50", qty: "5 unid." },
+                        { name: "Kani", description: "Kani, arroz, nori e cream cheese.", price: "R$ 15,50", qty: "5 unid." },
+                        { name: "Skin", description: "Skin grelhado, arroz, nori e cream cheese.", price: "R$ 15,90", qty: "5 unid." },
+                        { name: "Patê de Salmão", description: "Patê de salmão, arroz, nori e cream cheese.", price: "R$ 16,90", qty: "5 unid." }
                     ]
                 },
                 {
-                    category: "Combinados",
+                    category: "Poke Havaiano",
                     items: [
-                        { name: "Combinado Hajime", description: "Seleção especial do chef com peças variadas de sushis e sashimis.", price: "R$ 120,00", qty: "20 peças" },
-                        { name: "Combinado Salmão", description: "Variedade de sushis e sashimis de salmão.", price: "R$ 85,00", qty: "15 peças" }
+                        { name: "Poke Havaiano Hajime", description: "Arroz, salmão em cubos, camarão, kani, cenoura, manga, abacate, pepino marinado, cream cheese, castanha de caju, cebolinha, gergelim, finalizado com teriaky.", price: "R$ 45,00", qty: "500g" }
                     ]
                 },
                 {
-                    category: "Pratos Especiais",
+                    category: "Uramaki",
                     items: [
-                        { name: "Hot Roll Especial", description: "Sushi empanado e frito com molho tarê da casa.", price: "R$ 38,00", qty: "8 unidades" },
-                        { name: "Temaki de Salmão Grelhado", description: "Cone de alga com salmão grelhado e molho especial.", price: "R$ 28,00", qty: "1 unidade" },
-                        { name: "Ceviche de Peixe Branco", description: "Peixe branco marinado no limão com cebola roxa e coentro.", price: "R$ 42,00", qty: "Porção" }
+                        { name: "Salmão", description: "Salmão, arroz, nori, gergelim e cream cheese.", price: "R$ 18,50", qty: "5 unid." },
+                        { name: "Camarão", description: "Camarão, arroz, nori, gergelim e cream cheese.", price: "R$ 18,00", qty: "5 unid." },
+                        { name: "Kani", description: "Kani, arroz, nori, gergelim e cream cheese.", price: "R$ 15,50", qty: "5 unid." },
+                        { name: "Califórnia", description: "Manga, pepino, kani, arroz, nori e cream cheese.", price: "R$ 13,90", qty: "5 unid." },
+                        { name: "Camarão empanado", description: "Camarão empanado na farinha panko, arroz, nori, gergelim e cream cheese.", price: "R$ 17,50", qty: "5 unid." },
+                        { name: "Peixe branco empanado", description: "Peixe branco empanado na farinha panko, arroz, nori, gergelim e cream cheese.", price: "R$ 17,00", qty: "5 unid." },
+                        { name: "Patê de salmão", description: "Patê de salmão, arroz, nori, gergelim e cream cheese.", price: "R$ 17,90", qty: "5 unid." },
+                        { name: "Salmão (Especial)", description: "Salmão empanado, arroz, nori, filé de salmão flambado por cima, cream cheese, crispy de batata doce, finalizado com teriaky.", price: "R$ 22,90", qty: "5 unid." },
+                        { name: "Peixe branco (Especial)", description: "Peixe branco empanado, arroz, nori, filé de salmão flambado por cima, cream cheese, crispy de batata doce, finalizado com teriaky.", price: "R$ 21,00", qty: "5 unid." },
+                        { name: "Mississipi de camarão", description: "Camarão, arroz, nori, gergelim, cebolinha, cream cheese, coberto com batidinho de camarão finalizado com teriaky e redução de cajuína.", price: "R$ 24,90", qty: "5 unid." },
+                        { name: "Mississipi de salmão", description: "Salmão, arroz, nori, gergelim, cream cheese, coberto com batidinho de salmão finalizado com teriaky.", price: "R$ 24,90", qty: "5 unid." },
+                        { name: "Hajime", description: "Arroz, nori, gergelim, cream cheese, patê de salmão finalizando com camarão e tarê.", price: "R$ 24,90", qty: "5 unid." },
+                        { name: "Camarão (Especial)", description: "Camarão empanado, arroz, nori, filé de salmão flambado por cima, cream cheese, crispy de batata doce, finalizado com teriaky.", price: "R$ 21,90", qty: "5 unid." }
                     ]
                 },
                 {
-                    category: "Bebidas",
+                    category: "Hot Roll",
                     items: [
-                        { name: "Chá Verde Gelado", description: "Chá verde tradicional servido gelado.", price: "R$ 12,00", qty: "300ml" },
-                        { name: "Refrigerante", description: "Coca-Cola, Guaraná ou Sprite.", price: "R$ 8,00", qty: "Lata" },
-                        { name: "Sake Quente", description: "Dose de saquê tradicional japonês.", price: "R$ 25,00", qty: "100ml" }
+                        { name: "Salmão", description: "Arroz envolto com alga nori empanado, cream cheese e salmão.", price: "R$ 19,90", qty: "5 unid." },
+                        { name: "Camarão", description: "Arroz envolto com alga nori empanado, cream cheese e camarão.", price: "R$ 18,90", qty: "5 unid." },
+                        { name: "Patê de Salmão", description: "Arroz envolto com alga nori empanado, cream cheese e patê de salmão.", price: "R$ 17,00", qty: "5 unid." },
+                        { name: "Philadelphia", description: "Arroz envolto com alga nori empanado, cream cheese e batidinho de salmão.", price: "R$ 19,90", qty: "5 unid." },
+                        { name: "Couve", description: "Arroz envolto com alga nori empanado, batidinho de salmão com cream cheese, tarê e cebolinha.", price: "R$ 19,90", qty: "5 unid." },
+                        { name: "Kani", description: "Arroz envolto com alga nori empanado, cream cheese e kani.", price: "R$ 16,00", qty: "5 unid." },
+                        { name: "Skin", description: "Arroz envolto com alga nori empanado, cream cheese e skin.", price: "R$ 16,00", qty: "5 unid." },
+                        { name: "Patê peixe branco", description: "Arroz envolto com alga nori empanado, cream cheese e peixe branco.", price: "R$ 15,00", qty: "5 unid." },
+                        { name: "Patê de salmão (sem arroz)", description: "Filé de salmão, patê de salmão, cream cheese, nori, empanado em massa especial, crispy de batata, finalizado com molho teriaky.", price: "R$ 24,90", qty: "5 unid." },
+                        { name: "Patê de salmão c/ camarão (sem arroz)", description: "Filé de salmão, camarão, cream cheese, cebolinha, nori, empanado em massa especial, crispy de couve, finalizado com molho teriaky.", price: "R$ 24,90", qty: "5 unid." },
+                        { name: "Hot croc salmão", description: "Salmão, massa harumaki, arroz, cream cheese, crispy de batata doce finalizado com teriaky.", price: "R$ 19,90", qty: "5 unid." },
+                        { name: "Camarão (sem arroz)", description: "Filé de salmão, camarão, cream cheese, cebolinha, nori, empanado em massa especial, crispy de couve, finalizado com molho teriaky.", price: "R$ 24,90", qty: "5 unid." },
+                        { name: "Hot croc camarão", description: "Camarão, massa harumaki, arroz, cream cheese, crispy de batata doce finalizado com teriaky.", price: "R$ 19,00", qty: "5 unid." }
+                    ]
+                },
+                {
+                    category: "Niguiri",
+                    items: [
+                        { name: "Salmão", description: "Bolinho de arroz coberto com filé de salmão.", price: "R$ 13,90", qty: "2 unid." },
+                        { name: "Camarão", description: "Bolinho de arroz coberto com filé de camarão.", price: "R$ 13,00", qty: "2 unid." },
+                        { name: "Camarão empanado", description: "Bolinho de arroz coberto com camarão empanado na farinha panko.", price: "R$ 13,00", qty: "2 unid." },
+                        { name: "Hajime flambado", description: "Bolinho de arroz coberto com filé de salmão flambado, skin grelhado por cima, cream cheese, cebolinha, finalizado com redução de cajuína.", price: "R$ 17,90", qty: "2 unid." }
+                    ]
+                },
+                {
+                    category: "Yakissoba",
+                    items: [
+                        { name: "Salmão", description: "Macarrão, cebola, cenoura, brócolis, pimentão vermelho, amarelo e verde, couve-flor, repolho, cebolinha, finalizado com molho shoyu.", price: "R$ 32,00", qty: "500g" },
+                        { name: "Camarão", description: "Macarrão, cebola, cenoura, brócolis, pimentão vermelho, amarelo e verde, couve-flor, repolho, cebolinha, finalizado com molho shoyu.", price: "R$ 32,00", qty: "500g" },
+                        { name: "Frango", description: "Macarrão, cebola, cenoura, brócolis, pimentão vermelho, amarelo e verde, couve-flor, repolho, cebolinha, finalizado com molho shoyu.", price: "R$ 28,00", qty: "500g" },
+                        { name: "Carne", description: "Macarrão, cebola, cenoura, brócolis, pimentão vermelho, amarelo e verde, couve-flor, repolho, cebolinha, finalizado com molho shoyu.", price: "R$ 32,00", qty: "500g" },
+                        { name: "Misto", description: "Macarrão, cebola, cenoura, brócolis, pimentão vermelho, amarelo e verde, couve-flor, repolho, cebolinha, finalizado com molho shoyu.", price: "R$ 32,00", qty: "500g" },
+                        { name: "Kani", description: "Macarrão, cebola, cenoura, brócolis, pimentão vermelho, amarelo e verde, couve-flor, repolho, cebolinha, finalizado com molho shoyu.", price: "R$ 29,90", qty: "500g" },
+                        { name: "Skin", description: "Macarrão, cebola, cenoura, brócolis, pimentão vermelho, amarelo e verde, couve-flor, repolho, cebolinha, finalizado com molho shoyu.", price: "R$ 29,90", qty: "500g" }
+                    ]
+                },
+                {
+                    category: "Joy",
+                    items: [
+                        { name: "Salmão", description: "Filé de salmão envolto no bolinho de arroz, batidinho de salmão, cream cheese e cebolinha.", price: "R$ 13,90", qty: "2 unid." },
+                        { name: "Camarão", description: "Filé de salmão envolto no bolinho de arroz, batidinho de camarão, cream cheese e cebolinha.", price: "R$ 13,00", qty: "2 unid." },
+                        { name: "Camarão empanado", description: "Filé de salmão envolto no bolinho de arroz, camarão empanado na farinha panko, cream cheese e cebolinha.", price: "R$ 13,00", qty: "2 unid." },
+                        { name: "Salmão grelhado", description: "Filé de salmão envolto no bolinho de arroz, salmão grelhado, cream cheese e cebolinha.", price: "R$ 13,90", qty: "2 unid." },
+                        { name: "Kani", description: "Filé de salmão envolto no bolinho de arroz, batidinho de kani, cream cheese e cebolinha.", price: "R$ 11,00", qty: "2 unid." },
+                        { name: "Skin", description: "Filé de salmão envolto no bolinho de arroz, batidinho de skin, cream cheese e cebolinha.", price: "R$ 11,00", qty: "2 unid." },
+                        { name: "Couve", description: "Fita de salmão com cream cheese e couve finalizada com tarê.", price: "R$ 13,90", qty: "2 unid." },
+                        { name: "Geleia de Pimenta", description: "Fita de salmão com cream cheese finalizado com geleia de pimenta.", price: "R$ 12,00", qty: "2 unid." }
+                    ]
+                },
+                {
+                    category: "Sashimi",
+                    items: [
+                        { name: "Salmão", description: "Cortes finos de salmão.", price: "R$ 13,00", qty: "2 unid." },
+                        { name: "Salmão flambado", description: "Cortes finos de salmão flambado, finalizado com molho teriaky.", price: "R$ 14,00", qty: "2 unid." }
+                    ]
+                },
+                {
+                    category: "Temaki",
+                    items: [
+                        { name: "Salmão (com arroz)", description: "Salmão em cubos, arroz, nori, cream cheese e cebolinha.", price: "R$ 36,90", qty: "1 unid." },
+                        { name: "Salmão (sem arroz)", description: "Salmão em cubos, nori, cream cheese e cebolinha.", price: "R$ 46,50", qty: "1 unid." },
+                        { name: "Camarão (com arroz)", description: "Camarão, arroz, nori, cream cheese e cebolinha.", price: "R$ 36,90", qty: "1 unid." },
+                        { name: "Salmão e Camarão (com arroz)", description: "Salmão em cubos, camarão, arroz, nori, cream cheese e cebolinha.", price: "R$ 36,90", qty: "1 unid." },
+                        { name: "Misto (com arroz)", description: "Salmão, camarão, kani, arroz, nori, cream cheese e cebolinha.", price: "R$ 33,90", qty: "1 unid." },
+                        { name: "Salmão grelhado (com arroz)", description: "Salmão grelhado, patê de salmão, salmão empanado, cream cheese e cebolinha.", price: "R$ 36,90", qty: "1 unid." },
+                        { name: "Salmão grill (com arroz)", description: "Salmão empanado na farinha panko, cream cheese e cebolinha.", price: "R$ 36,90", qty: "1 unid." },
+                        { name: "Camarão empanado (com arroz)", description: "Camarão empanado na farinha panko, cream cheese e cebolinha.", price: "R$ 30,90", qty: "1 unid." },
+                        { name: "Califórnia (com arroz)", description: "Manga, abacate, cenoura, pepino, cream cheese e cebolinha.", price: "R$ 25,00", qty: "1 unid." },
+                        { name: "Salmão flambado (com arroz)", description: "Envolto de salmão em formato de cone flambado, salmão em cubos, arroz, cream cheese, cebolinha, crispy de batata doce, finalizado com molho teriaky.", price: "R$ 56,90", qty: "1 unid." },
+                        { name: "Camarão flambado (com arroz)", description: "Envolto de salmão em formato de cone flambado, camarão, arroz, cream cheese, cebolinha, crispy de batata doce, finalizado com molho teriaky.", price: "R$ 53,00", qty: "1 unid." },
+                        { name: "Kani (com arroz)", description: "Cone de alga crocante recheado com arroz, kani, cream cheese e cebolinha.", price: "R$ 29,90", qty: "1 unid." },
+                        { name: "Big Temaki (tradicional)", description: "Arroz, salmão em cubos, camarão empanado, patê de salmão, skin, cenoura, cebolinha, batata crispy, cream cheese, finalizado com teriaky.", price: "R$ 48,50", qty: "1 unid." },
+                        { name: "Big Temaki (empanado)", description: "Arroz, salmão em cubos, camarão empanado, patê de salmão, skin, cenoura, cebolinha, batata crispy, cream cheese, finalizado com teriaky.", price: "R$ 67,50", qty: "1 unid." },
+                        { name: "Temaki Crock", description: "Massa do harumaki empanado, salmão, cream cheese, arroz, finalizado com teriaky.", price: "R$ 36,90", qty: "1 unid." }
+                    ]
+                },
+                {
+                    category: "Sushis Especiais",
+                    items: [
+                        { name: "Camarão imperial", description: "Dois camarões recheados com cream cheese empanados na farinha panko, finalizados com filé de salmão envolto flambado, cebolinha, teriaky e gergelim.", price: "R$ 19,90", qty: "2 unid." },
+                        { name: "Salmão Manhattan", description: "Filé de salmão flambado envolto de salmão empanado, cream cheese, finalizado com molho teriaky.", price: "R$ 16,90", qty: "2 unid." },
+                        { name: "Camarão Manhattan", description: "Filé de salmão flambado envolto de camarão empanado, cream cheese, finalizado com molho teriaky.", price: "R$ 16,90", qty: "2 unid." },
+                        { name: "Kani Manhattan", description: "Filé de salmão flambado envolto de kani, cream cheese, finalizado com molho teriaky.", price: "R$ 12,90", qty: "2 unid." },
+                        { name: "New York", description: "Filé de salmão flambado, envolto de kani, camarão, patê de salmão e cream cheese.", price: "R$ 15,90", qty: "2 unid." },
+                        { name: "Trouxinha de Salmão", description: "Massa harumaki crocante, batidinho de salmão, cream cheese, cebolinha e teriaky.", price: "R$ 22,00", qty: "4 unid." },
+                        { name: "Trouxinha de Camarão", description: "Massa harumaki crocante, batidinho de camarão, cream cheese, cebolinha e teriaky.", price: "R$ 20,90", qty: "4 unid." },
+                        { name: "Harumaki Salmão", description: "Massa harumaki crocante, patê de salmão, cebolinha, cream cheese.", price: "R$ 16,90", qty: "1 unid." },
+                        { name: "Harumaki Camarão", description: "Massa harumaki crocante, camarão refogado, cebolinha, cream cheese.", price: "R$ 15,90", qty: "1 unid." },
+                        { name: "Harumaki Doce (Chocolate)", description: "Massa harumaki crocante e chocolate.", price: "R$ 12,00", qty: "1 unid." },
+                        { name: "Harumaki Doce (Doce de Leite)", description: "Massa harumaki crocante e doce de leite.", price: "R$ 12,00", qty: "1 unid." }
                     ]
                 }
             ];
@@ -189,7 +266,7 @@
                 listContainer.appendChild(section);
             });
 
-            // 3. LÓGICA SCROLL SPY
+            // 3. LÓGICA SCROLL SPY (Barra fixa acompanha a rolagem)
             const navLinks = document.querySelectorAll('.menu-nav-link');
             const sections = document.querySelectorAll('.menu-category-section');
             const navSticky = document.querySelector('.menu-nav-sticky');

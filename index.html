@@ -122,23 +122,71 @@
 </main>
 
 
-    <!-- FOOTER -->
-    <footer id="contato" class="main-footer">
-        <div class="container footer-content">
-            <a href="index.html" class="logo">
-                <img src="imagens/hajimelogo.jpg" alt="Hajime Sushi Bar" class="logo-img">
-            </a>
-            <div class="footer-divider"></div>
-            <div class="footer-center">
-                <p><i class="fas fa-map-marker-alt"></i> Av. São Sebastião, 2475 - Nossa Senhora de Fátima</p>
-            </div>
-            <div class="footer-divider"></div>
-            <div class="footer-right">
-                <p><i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp</p>
-                <a href="#" class="insta-icon"><i class="fab fa-instagram"></i></a>
-            </div>
+<!-- FOOTER -->
+<footer id="contato" class="main-footer">
+    <div class="container footer-premium-wrapper">
+        
+        <!-- COLUNA ESQUERDA: MAPA -->
+        <div class="footer-map-col">
+            <iframe
+                src="https://www.google.com/maps?q=Hajime+Sushi%2C+Av.+S%C3%A3o+Sebasti%C3%A3o%2C+2475+-+S%C3%A3o+Benedito%2C+Parna%C3%ADba+-+PI%2C+64208-060&output=embed"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Mapa do Hajime Sushi">
+            </iframe>
         </div>
-    </footer>
+
+        <!-- COLUNA DIREITA: INFORMAÇÕES -->
+<div class="footer-info-col">
+
+    <div class="footer-info-block">
+        <h4 class="footer-heading">Localização</h4>
+        <p>Av. São Sebastião, 2475 - São Benedito<br>Parnaíba - PI, 64208-060</p>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Hajime+Sushi%2C+Av.+S%C3%A3o+Sebasti%C3%A3o%2C+2475+-+S%C3%A3o+Benedito%2C+Parna%C3%ADba+-+PI%2C+64208-060"
+           target="_blank" rel="noopener noreferrer" class="btn-como-chegar">
+            <i class="fas fa-route"></i> Como chegar
+        </a>
+    </div>
+
+    <div class="footer-info-divider"></div>
+
+    <div class="footer-info-block">
+        <h4 class="footer-heading">Contato & Pedidos</h4>
+        <a href="https://wa.me/5586995692424?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20um%20pedido%20no%20Hajime%20Sushi."
+           target="_blank" rel="noopener noreferrer" class="footer-contact-link">
+            <i class="fab fa-whatsapp"></i> (86) 99569-2424
+        </a>
+        <a href="https://www.instagram.com/hajime_sushiphb/"
+           target="_blank" rel="noopener noreferrer" class="footer-contact-link">
+            <i class="fab fa-instagram"></i> @hajime_sushiphb
+        </a>
+    </div>
+
+    <div class="footer-info-divider"></div>
+
+    <div class="footer-info-block">
+        <h4 class="footer-heading">Horário</h4>
+        <p>Quarta à Segunda, das 18h às 23h<br><strong>Fechado às terças</strong></p>
+    </div>
+
+    <!-- CRÉDITO DO DESENVOLVEDOR -->
+    <div class="footer-developer">
+        <span>Site desenvolvido por</span>
+        <a href="https://www.instagram.com/llucca.dev/"
+           target="_blank"
+           rel="noopener noreferrer">
+            llucca.dev
+        </a>
+    </div>
+
+</div>
+
+    </div>
+</footer>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const sakuraContainer = document.getElementById('sakura-container');
@@ -171,6 +219,7 @@
 
 </body>
 <!-- PRELOADER MINIMALISTA - TEMPLO JAPONÊS (TORII) -->
+ 
 <div id="hajime-preloader" class="hajime-preloader">
     <div class="seigaiha-bg"></div>
     <div id="sakura-container" class="sakura-container"></div>
