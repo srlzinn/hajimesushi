@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio | Hajime Sushi Bar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body class="page-cardapio">
+
+    <!-- HEADER PADRÃO DO SITE -->
+    <!-- HEADER PADRÃO DO SITE -->
+<header class="main-header">
+    <div class="container header-container">
+
+        <a href="index.html" class="logo">
+            <img src="imagens/hajimelogo.jpg"
+                 alt="Hajime Sushi Bar"
+                 class="logo-img">
+        </a>
+
+        <nav class="desktop-nav">
+            <a href="index.html" class="nav-link">Início</a>
+            <a href="cardapio.html" class="nav-link active">Cardápio</a>
+            <a href="index.html#experiencia" class="nav-link">Nossa experiência</a>
+            <a href="index.html#contato" class="nav-link">Contato</a>
+        </nav>
+
+        <a href="index.html" class="btn btn-coral header-btn">
+            Voltar ao início
+        </a>
+
+    </div>
+</header>
+
+    <!-- CAPA DO CARDÁPIO (Inspirada no PDF) -->
+<section class="menu-cover">
+
+    <!-- Padrão complexo do topo (Coral) -->
+    <div class="cover-pattern-top"></div>
+
+    <div class="container cover-content">
+        <img src="imagens/hajimelogo.jpg" alt="Logo Hajime" class="cover-logo">
+        <h1 class="cover-title">Cardápio</h1>
+        <p class="cover-notice">COBRAMOS TAXA DE 10%</p>
+    </div>
+
+    <!-- Padrão complexo do rodapé (Branco/Creme) -->
+    <div class="cover-pattern-bottom"></div>
+
+    <!-- Imagem de destaque na base da capa -->
+    <div class="cover-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1000&auto=format&fit=crop" alt="Seleção de sushis">
+    </div>
+
+</section>
+
+    <!-- NAVEGAÇÃO DE CATEGORIAS (STICKY) -->
+    <nav class="menu-nav-sticky">
+        <div class="container">
+            <ul class="menu-nav-list" id="menuNavList">
+                <!-- Links gerados via JS -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTEÚDO DO CARDÁPIO -->
+    <main class="menu-content-main">
+        <div class="container menu-container-list">
+            <div id="menuListContainer">
+                <!-- Categorias e itens gerados via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER PADRÃO DO SITE -->
+    <footer id="contato" class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="https://i.ibb.co/3s6yH5B/logo-hajime.png" alt="Hajime Sushi Bar" class="logo-img">
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-center">
+                <p><i class="fas fa-map-marker-alt"></i> Av. São Sebastião, 2475 - Nossa Senhora de Fátima</p>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-right">
+                <p><i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp</p>
+                <a href="#" class="insta-icon"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DO CARDÁPIO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. DADOS DO CARDÁPIO
+            const menuData = [
+                {
+                    category: "Sushis",
+                    items: [
+                        { name: "Sashimi de Salmão", description: "Fatias generosas de salmão fresco, cortadas no ponto perfeito.", price: "R$ 45,00", qty: "8 fatias" },
+                        { name: "Niguiri de Atum", description: "Atum fresco sobre arroz temperado com toque de wasabi.", price: "R$ 18,00", qty: "2 unidades" },
+                        { name: "Uramaki Filadélfia", description: "Salmão, cream cheese e cebolinha envoltos em arroz e alga.", price: "R$ 32,00", qty: "8 unidades" },
+                        { name: "Hossomaki de Pepino", description: "Rolinho fino de alga com pepino fresco.", price: "R$ 22,00", qty: "6 unidades" }
+                    ]
+                },
+                {
+                    category: "Combinados",
+                    items: [
+                        { name: "Combinado Hajime", description: "Seleção especial do chef com peças variadas de sushis e sashimis.", price: "R$ 120,00", qty: "20 peças" },
+                        { name: "Combinado Salmão", description: "Variedade de sushis e sashimis de salmão.", price: "R$ 85,00", qty: "15 peças" }
+                    ]
+                },
+                {
+                    category: "Pratos Especiais",
+                    items: [
+                        { name: "Hot Roll Especial", description: "Sushi empanado e frito com molho tarê da casa.", price: "R$ 38,00", qty: "8 unidades" },
+                        { name: "Temaki de Salmão Grelhado", description: "Cone de alga com salmão grelhado e molho especial.", price: "R$ 28,00", qty: "1 unidade" },
+                        { name: "Ceviche de Peixe Branco", description: "Peixe branco marinado no limão com cebola roxa e coentro.", price: "R$ 42,00", qty: "Porção" }
+                    ]
+                },
+                {
+                    category: "Bebidas",
+                    items: [
+                        { name: "Chá Verde Gelado", description: "Chá verde tradicional servido gelado.", price: "R$ 12,00", qty: "300ml" },
+                        { name: "Refrigerante", description: "Coca-Cola, Guaraná ou Sprite.", price: "R$ 8,00", qty: "Lata" },
+                        { name: "Sake Quente", description: "Dose de saquê tradicional japonês.", price: "R$ 25,00", qty: "100ml" }
+                    ]
+                }
+            ];
+
+            const navList = document.getElementById('menuNavList');
+            const listContainer = document.getElementById('menuListContainer');
+
+            const slugify = (text) => {
+                return text.toString().toLowerCase()
+                    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                    .replace(/\s+/g, '-')
+                    .replace(/[^\w\-]+/g, '')
+                    .replace(/\-\-+/g, '-');
+            };
+
+            // 2. RENDERIZAR NAVEGAÇÃO E CONTEÚDO
+            menuData.forEach(catGroup => {
+                const catId = slugify(catGroup.category);
+
+                // Criar Link na Barra
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="#${catId}" class="menu-nav-link">${catGroup.category}</a>`;
+                navList.appendChild(li);
+
+                // Criar Seção
+                const section = document.createElement('section');
+                section.id = catId;
+                section.className = 'menu-category-section';
+                
+                let itemsHTML = '';
+                catGroup.items.forEach(item => {
+                    itemsHTML += `
+                        <div class="menu-list-item">
+                            <div class="menu-item-left">
+                                <div class="menu-item-name-line">
+                                    <span class="item-name">${item.name}</span>
+                                    ${item.qty ? `<span class="item-qty">(${item.qty})</span>` : ''}
+                                </div>
+                                <p class="item-desc">${item.description}</p>
+                            </div>
+                            <div class="menu-item-dots"></div>
+                            <div class="menu-item-right">
+                                <span class="item-price">${item.price}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                section.innerHTML = `
+                    <h2 class="category-title">${catGroup.category}</h2>
+                    <div class="category-items">
+                        ${itemsHTML}
+                    </div>
+                `;
+                listContainer.appendChild(section);
+            });
+
+            // 3. LÓGICA SCROLL SPY
+            const navLinks = document.querySelectorAll('.menu-nav-link');
+            const sections = document.querySelectorAll('.menu-category-section');
+            const navSticky = document.querySelector('.menu-nav-sticky');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if(targetSection) {
+                        const headerOffset = navSticky.offsetHeight + 20;
+                        const elementPosition = targetSection.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const scrollPos = window.scrollY + navSticky.offsetHeight + 100;
+
+                sections.forEach(section => {
+                    if (scrollPos >= section.offsetTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
