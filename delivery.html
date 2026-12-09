@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Peça online no Hajime Sushi Bar — delivery e retirada em Parnaíba. Sushi fresco, combinados e pratos especiais.">
+    <meta name="theme-color" content="#070807">
+    <title>Delivery | Hajime Sushi Bar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body class="page-delivery">
+
+<!-- ========================= HEADER ========================= -->
+<header class="main-header delivery-header">
+    <div class="container header-container">
+        <a href="index.html" class="logo" aria-label="Voltar ao início">
+            <img src="imagens/hajimelogo.jpg" alt="Hajime Sushi Bar" class="logo-img" onerror="this.style.display='none'">
+        </a>
+
+        <div class="delivery-header-info">
+            <span class="estab-nome">Hajime Sushi Bar</span>
+            <span class="estab-status" id="estabStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Verificando...</span>
+            </span>
+        </div>
+
+        <nav class="desktop-nav delivery-nav">
+            <a href="index.html" class="nav-link">Início</a>
+            <a href="cardapio.html" class="nav-link">Cardápio</a>
+            <a href="delivery.html" class="nav-link active">Pedir Online</a>
+        </nav>
+
+        <button class="btn btn-coral header-btn cart-trigger" id="btnAbrirCarrinho" aria-label="Abrir carrinho">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Carrinho</span>
+            <span class="cart-badge" id="cartBadge" hidden>0</span>
+        </button>
+    </div>
+</header>
+
+<main class="delivery-main">
+
+    <!-- ========================= BARRA DE INFO ========================= -->
+    <section class="delivery-info-bar">
+        <div class="container delivery-info-content">
+            <div class="info-chip">
+                <i class="far fa-clock"></i>
+                <span id="infoTempo">40–60 min</span>
+            </div>
+            <div class="info-chip">
+                <i class="fas fa-motorcycle"></i>
+                <span>Entrega e retirada</span>
+            </div>
+            <div class="info-chip">
+                <i class="fas fa-receipt"></i>
+                <span>Pedido mínimo R$ <span id="infoMinimo">30,00</span></span>
+            </div>
+            <div class="info-chip">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Parnaíba – PI</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= PESQUISA ========================= -->
+    <section class="delivery-search-wrap">
+        <div class="container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="search" id="inputBusca" placeholder="Buscar por produto (ex: salmão, hot, temaki...)" autocomplete="off">
+                <button class="search-clear" id="btnLimparBusca" aria-label="Limpar busca" hidden>
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= NAV CATEGORIAS (STICKY) ========================= -->
+    <nav class="menu-nav-sticky delivery-nav-sticky" aria-label="Categorias do cardápio">
+        <div class="container">
+            <ul class="menu-nav-list" id="deliveryNavList">
+                <!-- gerado via JS -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========================= LISTA DO CARDÁPIO ========================= -->
+    <section class="delivery-menu-section">
+        <div class="container menu-container-list">
+            <div id="deliveryMenuList">
+                <!-- gerado via JS -->
+            </div>
+            <div id="deliveryEmpty" class="delivery-empty" hidden>
+                <i class="fas fa-fish"></i>
+                <h3>Nenhum produto encontrado</h3>
+                <p>Tente outro termo ou explore as categorias.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ========================= DRAWER DO CARRINHO ========================= -->
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrinho de compras">
+    <div class="cart-drawer-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <header class="cart-drawer-header">
+            <h2 id="cartTitle"><i class="fas fa-shopping-bag"></i> Seu carrinho</h2>
+            <button class="cart-close" id="btnFecharCarrinho" aria-label="Fechar carrinho">
+                <i class="fas fa-times"></i>
+            </button>
+        </header>
+
+        <div class="cart-drawer-body" id="cartItems">
+            <!-- itens via JS -->
+        </div>
+
+        <div class="cart-empty" id="cartEmpty">
+            <i class="fas fa-shopping-basket"></i>
+            <h3>Seu carrinho está vazio</h3>
+            <p>Adicione produtos para começar seu pedido.</p>
+            <button class="btn btn-outline" id="btnContinuarComprando">Ver cardápio</button>
+        </div>
+
+        <footer class="cart-drawer-footer" id="cartFooter" hidden>
+            <div class="cart-line">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">R$ 0,00</strong>
+            </div>
+            <button class="btn btn-coral cart-checkout-btn" id="btnIrCheckout">
+                Finalizar pedido <i class="fas fa-arrow-right"></i>
+            </button>
+        </footer>
+    </div>
+</aside>
+
+<!-- ========================= MODAL DE PRODUTO ========================= -->
+<div class="product-modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="product-modal-overlay" id="pmOverlay"></div>
+    <div class="product-modal-panel">
+        <button class="pm-close" id="pmClose" aria-label="Fechar">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="pm-header">
+            <span class="pm-category" id="pmCategory"></span>
+            <h2 id="pmTitle"></h2>
+            <p class="pm-desc" id="pmDesc"></p>
+            <p class="pm-qty" id="pmQty"></p>
+        </div>
+        <div class="pm-body">
+            <label class="pm-label" for="pmObs">Observações (opcional)</label>
+            <textarea id="pmObs" class="pm-textarea" rows="3" placeholder="Ex: sem cebolinha, molho à parte..."></textarea>
+        </div>
+        <div class="pm-footer">
+            <div class="pm-qty-control">
+                <button type="button" class="qty-btn" id="pmMinus" aria-label="Diminuir">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <input type="number" id="pmQtd" value="1" min="1" max="99" aria-label="Quantidade">
+                <button type="button" class="qty-btn" id="pmPlus" aria-label="Aumentar">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <button class="btn btn-coral pm-add" id="pmAdd">
+                <span>Adicionar</span>
+                <strong id="pmTotal">R$ 0,00</strong>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========================= TELA DE CHECKOUT (dentro do delivery.html) ========================= -->
+<section class="checkout-view" id="checkoutView" hidden aria-hidden="true">
+    <div class="container checkout-container">
+        <button class="btn btn-outline checkout-back" id="btnVoltarCardapio">
+            <i class="fas fa-arrow-left"></i> Voltar ao cardápio
+        </button>
+
+        <h1 class="checkout-title">Finalizar pedido</h1>
+
+        <form id="formCheckout" novalidate class="checkout-grid">
+            <!-- COLUNA ESQUERDA: dados -->
+            <div class="checkout-form-col">
+
+                <!-- Dados pessoais -->
+                <fieldset class="checkout-fieldset">
+                    <legend><i class="fas fa-user"></i> Seus dados</legend>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="clienteNome">Nome completo *</label>
+                            <input type="text" id="clienteNome" name="nome" required autocomplete="name">
+                            <small class="field-error" data-err="nome"></small>
+                        </div>
+                        <div class="field">
+                            <label for="clienteTelefone">Telefone/WhatsApp *</label>
+                            <input type="tel" id="clienteTelefone" name="telefone" required placeholder="(86) 99999-9999" inputmode="tel" autocomplete="tel">
+                            <small class="field-error" data-err="telefone"></small>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Modalidade -->
+                <fieldset class="checkout-fieldset">
+                    <legend><i class="fas fa-truck"></i> Como deseja receber?</legend>
+                    <div class="modalidade-tabs">
+                        <label class="modalidade-tab">
+                            <input type="radio" name="modalidade" value="entrega" checked>
+                            <span><i class="fas fa-motorcycle"></i> Entrega</span>
+                        </label>
+                        <label class="modalidade-tab">
+                            <input type="radio" name="modalidade" value="retirada">
+                            <span><i class="fas fa-store"></i> Retirada</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Endereço (só entrega) -->
+                <fieldset class="checkout-fieldset" id="fsEndereco">
+                    <legend><i class="fas fa-map-marker-alt"></i> Endereço de entrega</legend>
+                    <div class="field-row">
+                        <div class="field field-grow">
+                            <label for="enderecoRua">Rua/Avenida *</label>
+                            <input type="text" id="enderecoRua" autocomplete="address-line1">
+                            <small class="field-error" data-err="rua"></small>
+                        </div>
+                        <div class="field field-small">
+                            <label for="enderecoNumero">Número *</label>
+                            <input type="text" id="enderecoNumero" inputmode="numeric">
+                            <small class="field-error" data-err="numero"></small>
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field field-grow">
+                            <label for="enderecoComplemento">Complemento</label>
+                            <input type="text" id="enderecoComplemento" placeholder="Apto, bloco...">
+                        </div>
+                        <div class="field field-grow">
+                            <label for="enderecoBairro">Bairro *</label>
+                            <select id="enderecoBairro">
+                                <option value="">Selecione</option>
+                            </select>
+                            <small class="field-error" data-err="bairro"></small>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="enderecoReferencia">Ponto de referência</label>
+                        <input type="text" id="enderecoReferencia" placeholder="Ex: próximo ao mercado X">
+                    </div>
+                </fieldset>
+
+                <!-- Pagamento -->
+                <fieldset class="checkout-fieldset">
+                    <legend><i class="fas fa-credit-card"></i> Forma de pagamento *</legend>
+                    <div class="pagamento-grid" id="pagamentoGrid">
+                        <!-- gerado via JS -->
+                    </div>
+                    <small class="field-error" data-err="pagamento"></small>
+
+                    <div class="field" id="fsTroco" hidden>
+                        <label for="trocoPara">Precisa de troco para quanto?</label>
+                        <input type="text" id="trocoPara" inputmode="decimal" placeholder="Ex: 100,00">
+                    </div>
+                </fieldset>
+
+                <!-- Observações gerais -->
+                <fieldset class="checkout-fieldset">
+                    <legend><i class="fas fa-comment-dots"></i> Observações do pedido</legend>
+                    <textarea id="obsGeral" rows="3" class="pm-textarea" placeholder="Ex: entregar no portão, sem wasabi..."></textarea>
+                </fieldset>
+
+            </div>
+
+            <!-- COLUNA DIREITA: resumo -->
+            <aside class="checkout-summary-col">
+                <div class="checkout-summary">
+                    <h2 class="checkout-summary-title">Resumo do pedido</h2>
+
+                    <div class="checkout-summary-items" id="summaryItems">
+                        <!-- itens via JS -->
+                    </div>
+
+                    <div class="checkout-summary-line">
+                        <span>Subtotal</span>
+                        <strong id="sumSubtotal">R$ 0,00</strong>
+                    </div>
+                    <div class="checkout-summary-line">
+                        <span>Taxa de entrega</span>
+                        <strong id="sumTaxa">—</strong>
+                    </div>
+                    <div class="checkout-summary-line">
+                        <span>Taxa de serviço (10%)</span>
+                        <strong id="sumServico">R$ 0,00</strong>
+                    </div>
+
+                    <div class="cupom-wrap">
+                        <label for="cupomInput">Cupom de desconto</label>
+                        <div class="cupom-row">
+                            <input type="text" id="cupomInput" placeholder="Digite o código" autocomplete="off">
+                            <button type="button" class="btn btn-outline" id="btnAplicarCupom">Aplicar</button>
+                        </div>
+                        <small class="cupom-msg" id="cupomMsg"></small>
+                    </div>
+
+                    <div class="checkout-summary-line checkout-summary-total">
+                        <span>Total</span>
+                        <strong id="sumTotal">R$ 0,00</strong>
+                    </div>
+
+                    <button type="submit" class="btn btn-coral checkout-submit" id="btnFinalizar">
+                        Enviar pedido pelo WhatsApp <i class="fab fa-whatsapp"></i>
+                    </button>
+
+                    <p class="checkout-minimo-msg" id="minimoMsg" hidden>
+                        Pedido mínimo de <strong id="minimoValor">R$ 30,00</strong>.
+                    </p>
+                </div>
+            </aside>
+        </form>
+    </div>
+</section>
+
+<!-- ========================= TELA DE SUCESSO (pedido enviado) ========================= -->
+<section class="order-success" id="orderSuccess" hidden aria-hidden="true">
+
+</section>
+
+<!-- ========================= FOOTER ========================= -->
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-developer">
+            <span>Site desenvolvido por</span>
+            <a href="https://www.instagram.com/llucca.dev/" target="_blank" rel="noopener noreferrer">llucca.dev</a>
+        </div>
+    </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+<script src="scriptdelivery.js" defer></script>
+</body>
+</html>
